@@ -168,10 +168,10 @@ export interface LocalizedContent {
 const BASE_URL = import.meta.env.BASE_URL;
 
 export const APK_RELEASE_BASE = {
-  version: 'v1.0',
-  filename: 'OmniDownloader_v1.0.apk',
+  version: 'v1.0.1',
+  filename: 'OmniDownloader_v1.0.1.apk',
   downloadUrl:
-    'https://github.com/Rakib7337/Omni-app/releases/download/Release/OmniDownloader_v1.0.apk',
+    'https://github.com/Rakib7337/Omni-app/releases/download/Update/OmniDownloader_v1.0.1.apk',
 };
 
 export const NAV_ITEMS: NavItem[] = [
