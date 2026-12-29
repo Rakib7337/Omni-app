@@ -168,10 +168,10 @@ export interface LocalizedContent {
 const BASE_URL = import.meta.env.BASE_URL;
 
 export const APK_RELEASE_BASE = {
-  version: 'v1.0',
-  filename: 'OmniDownloader_v1.0.apk',
+  version: 'v1.0.11',
+  filename: 'app-arm64-v8a-release.apk',
   downloadUrl:
-    'https://github.com/Rakib7337/Omni-app/releases/download/Release/app-arm64-v8a-release.apk',
+    'https://github.com/Rakib7337/Omni-app/releases/download/v1.0.11/app-arm64-v8a-release.apk',
 };
 
 export const NAV_ITEMS: NavItem[] = [
@@ -402,7 +402,7 @@ const BN_CONTENT: LocalizedContent = {
     kickerPrefix: 'সর্বশেষ অ্যান্ড্রয়েড রিলিজ ·',
     heading: 'অ্যান্ড্রয়েডের জন্য OmniDownloader ডাউনলোড করুন',
     description:
-      'ভিডিও ও প্লেলিস্ট সেভার, বিজ্ঞাপন-মুক্ত ভিডিও ফিড, পরিচ্ছন্ন মোবাইল ব্রাউজার এবং অফলাইন লাইব্রেরি টুলসসহ একটি সার্বজনীন অ্যান্ড্রয়েড APK।',
+      'ভিডিও ও প্লেলিস্ট সেভার, বিজ্ঞাপন-মুক্ত ভিডিও ফিড, পরিচ্ছন্ন মোবাইল ব্রাউজার এবং অফলাইন লাইব্রেরি টুলসসহ আধুনিক 64-bit অ্যান্ড্রয়েড APK।',
     downloadCta: 'APK ডাউনলোড',
     downloadingPrefix: 'ডাউনলোড হচ্ছে',
     downloadingSuffix: '— ইনস্টল করতে আপনার অ্যান্ড্রয়েড নোটিফিকেশন থেকে ফাইলটি খুলুন।',
@@ -418,9 +418,9 @@ const BN_CONTENT: LocalizedContent = {
     ],
     release: {
       ...APK_RELEASE_BASE,
-      compatibility: 'Android 8.0 ও তার পরবর্তী',
+      compatibility: 'Android 8.0+ (arm64-v8a)',
       notes:
-        'একটি সার্বজনীন অ্যান্ড্রয়েড APK যা Pixel, Samsung Galaxy, OnePlus, Xiaomi সহ Android 8.0+ সব ডিভাইসে চলে।',
+        'আধুনিক 64-bit (arm64-v8a) অ্যান্ড্রয়েড APK যা Pixel, Samsung Galaxy, OnePlus, Xiaomi সহ Android 8.0+ ডিভাইসে চলে।',
     },
   },
   faqAndCreatorSection: {
@@ -703,7 +703,7 @@ const EN_CONTENT: LocalizedContent = {
     kickerPrefix: 'Latest Android Release ·',
     heading: 'Get OmniDownloader for Android',
     description:
-      'One universal Android APK with video and playlist saving, ad-free video feeds, clean mobile browsing, and offline library tools ready out of the box.',
+      'Optimized 64-bit (arm64-v8a) Android APK with video and playlist saving, ad-free video feeds, clean mobile browsing, and offline library tools ready out of the box.',
     downloadCta: 'Download APK',
     downloadingPrefix: 'Downloading',
     downloadingSuffix: '— open the file from your Android notifications to install.',
@@ -719,9 +719,9 @@ const EN_CONTENT: LocalizedContent = {
     ],
     release: {
       ...APK_RELEASE_BASE,
-      compatibility: 'Android 8.0 & newer',
+      compatibility: 'Android 8.0+ (arm64-v8a)',
       notes:
-        'Single universal Android APK compatible with Pixel, Samsung Galaxy, OnePlus, Xiaomi, and other Android 8.0+ devices.',
+        'Optimized 64-bit (arm64-v8a) Android APK compatible with Pixel, Samsung Galaxy, OnePlus, Xiaomi, and other modern Android 8.0+ devices.',
     },
   },
   faqAndCreatorSection: {
