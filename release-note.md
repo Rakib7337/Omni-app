@@ -1,4 +1,4 @@
-# OmniDownloader v1.0.1 Release Notes
+# OmniDownloader v1.0 Release Notes
 
 **Release Date:** November 28, 2026  
 **Platform:** Android 8.0 and newer  
@@ -8,7 +8,7 @@
 
 ## Overview
 
-OmniDownloader **v1.0.1** brings together one-tap video and playlist saving, ad-free video feeds, clean mobile browsing, and quick offline media editing inside a single Material Design 3 Android app—with no sign-up required.
+OmniDownloader **v1.0** brings together one-tap video and playlist saving, ad-free video feeds, clean mobile browsing, and quick offline media editing inside a single Material Design 3 Android app—with no sign-up required.
 
 ---
 
@@ -38,16 +38,16 @@ OmniDownloader **v1.0.1** brings together one-tap video and playlist saving, ad-
 
 ## Download Android APK
 
-- **File:** `OmniDownloader_v1.0.1.apk`
-- **Version:** `v1.0.1`
+- **File:** `OmniDownloader_v1.0.apk`
+- **Version:** `v1.0`
 - **Compatibility:** Android 8.0 & newer
-- **Download Link:** [Download OmniDownloader_v1.0.1.apk](https://github.com/Rakib7337/Omni-app/releases/download/Update/OmniDownloader_v1.0.1.apk)
+- **Download Link:** [Download OmniDownloader_v1.0.apk](https://github.com/Rakib7337/Omni-app/releases/download/Release/app-arm64-v8a-release.apk)
 
 ---
 
 ## Quick Install Steps
 
-1. Tap the **Download OmniDownloader_v1.0.1.apk** link above.
+1. Tap the **Download OmniDownloader_v1.0.apk** link above.
 2. Open the downloaded `.apk` file from your Android notifications or Downloads folder.
 3. Confirm installation when prompted and start saving and watching ad-free right away.
 
