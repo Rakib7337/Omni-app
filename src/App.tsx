@@ -7,9 +7,13 @@ import { DownloadReleaseSection } from './components/DownloadReleaseSection';
 import { Footer } from './components/Footer';
 import { FrontendFeaturesSection } from './components/FrontendFeaturesSection';
 import { HeroSection } from './components/HeroSection';
+import { MobileDownloadBar } from './components/MobileDownloadBar';
 import { Navbar } from './components/Navbar';
 import { ProblemSolutionSection } from './components/ProblemSolutionSection';
+import { ReleaseNotesDrawer } from './components/ReleaseNotesDrawer';
+import { ScreenshotLightbox } from './components/ScreenshotLightbox';
 import { ScrollToTopFab } from './components/ScrollToTopFab';
+import { SecurityVerificationSection } from './components/SecurityVerificationSection';
 import { getLocalizedContent } from './data/omniData';
 import {
   AppLanguage,
@@ -39,6 +43,9 @@ export default function App() {
   });
 
   const [activeSection, setActiveSection] = useState<string>('features');
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [releaseNotesOpen, setReleaseNotesOpen] = useState(false);
+
   const content = getLocalizedContent(lang);
 
   useEffect(() => {
@@ -120,23 +127,35 @@ export default function App() {
           navItems={content.navItems}
           copy={content.navbar}
           release={content.downloadSection.release}
+          theme={theme}
+          onToggleTheme={setTheme}
+          lang={lang}
+          onChangeLang={setLang}
           onNavigate={handleNavigate}
         />
 
         <main>
           <HeroSection
-            theme={theme}
-            onToggleTheme={setTheme}
             lang={lang}
-            onChangeLang={setLang}
             copy={content.hero}
             release={content.downloadSection.release}
             onNavigate={handleNavigate}
+            onOpenLightbox={setLightboxIndex}
           />
-          <FrontendFeaturesSection copy={content.featuresSection} />
+          <FrontendFeaturesSection
+            copy={content.featuresSection}
+            onOpenLightbox={setLightboxIndex}
+          />
           <ProblemSolutionSection copy={content.whySwitchSection} />
           <ComparisonSection copy={content.comparisonSection} />
-          <DownloadReleaseSection copy={content.downloadSection} />
+          <DownloadReleaseSection
+            copy={content.downloadSection}
+            onOpenReleaseNotes={() => setReleaseNotesOpen(true)}
+          />
+          <SecurityVerificationSection
+            copy={content.securitySection}
+            release={content.downloadSection.release}
+          />
           <DeveloperFaqSection lang={lang} copy={content.faqAndCreatorSection} />
         </main>
 
@@ -145,8 +164,31 @@ export default function App() {
           copy={content.footer}
           release={content.downloadSection.release}
           onNavigate={handleNavigate}
+          onOpenReleaseNotes={() => setReleaseNotesOpen(true)}
+        />
+
+        <MobileDownloadBar
+          release={content.downloadSection.release}
+          copy={content.mobileBar}
         />
         <ScrollToTopFab label={content.footer.scrollToTopLabel} />
+
+        <ScreenshotLightbox
+          items={content.featuresSection.items}
+          activeIndex={lightboxIndex}
+          copy={content.lightbox}
+          onChangeIndex={setLightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+        />
+
+        <ReleaseNotesDrawer
+          open={releaseNotesOpen}
+          copy={content.downloadSection.releaseNotes}
+          downloadLabel={content.downloadSection.downloadCta}
+          release={content.downloadSection.release}
+          proofUrl={content.securitySection.proofUrl}
+          onClose={() => setReleaseNotesOpen(false)}
+        />
       </div>
     </div>
   );

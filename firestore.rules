@@ -1,0 +1,72 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isValidId(id) {
+      return id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isAdmin() {
+      return request.auth != null &&
+        request.auth.token.email_verified == true &&
+        (request.auth.token.email == 'rh349210@gmail.com' ||
+          request.auth.token.email == 'rhpro111@gmail.com');
+    }
+
+    function isValidFeedback(data) {
+      return data.keys().hasAll([
+          'name',
+          'email',
+          'topic',
+          'message',
+          'lang',
+          'status',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name',
+          'email',
+          'topic',
+          'message',
+          'lang',
+          'status',
+          'createdAt'
+        ]) &&
+        data.name is string &&
+        data.name.size() >= 2 &&
+        data.name.size() <= 80 &&
+        data.email is string &&
+        data.email.size() >= 5 &&
+        data.email.size() <= 120 &&
+        data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$') &&
+        data.topic is string &&
+        data.topic.size() >= 2 &&
+        data.topic.size() <= 100 &&
+        data.message is string &&
+        data.message.size() >= 15 &&
+        data.message.size() <= 1500 &&
+        data.lang is string &&
+        (data.lang == 'bn' || data.lang == 'en') &&
+        data.status is string &&
+        data.status == 'new' &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    // Public write-only feedback drop-box (PII strictly admin-read only)
+    match /feedback/{feedbackId} {
+      allow create: if isValidId(feedbackId) && isValidFeedback(incoming());
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

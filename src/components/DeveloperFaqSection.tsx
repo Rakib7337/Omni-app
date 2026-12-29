@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Check, ChevronDown, Copy, Mail, Send } from 'lucide-react';
+import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
+import { Check, ChevronDown, Copy, Loader2, Mail, Send } from 'lucide-react';
 import type { LocalizedContent } from '../data/omniData';
+import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import {
   AppLanguage,
   ContactFormErrors,
   ContactFormValues,
+  buildFeedbackPayload,
   validateContactForm,
 } from '../utils/validation';
 
@@ -24,6 +27,8 @@ export function DeveloperFaqSection({ lang, copy }: DeveloperFaqSectionProps) {
     message: '',
   });
   const [errors, setErrors] = useState<ContactFormErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedRecord, setSubmittedRecord] = useState<ContactFormValues | null>(null);
 
   useEffect(() => {
@@ -62,21 +67,44 @@ export function DeveloperFaqSection({ lang, copy }: DeveloperFaqSectionProps) {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const validation = validateContactForm(formValues, lang);
     if (!validation.valid) {
       setErrors(validation.errors);
       return;
     }
+
     setErrors({});
-    setSubmittedRecord({ ...formValues });
-    setFormValues({
-      name: '',
-      email: '',
-      topic: copy.topics[0],
-      message: '',
-    });
+    setSubmitError(null);
+    setSubmitting(true);
+
+    const trimmedSnapshot = {
+      name: formValues.name.trim(),
+      email: formValues.email.trim(),
+      topic: formValues.topic.trim(),
+      message: formValues.message.trim(),
+    };
+
+    try {
+      const payload = buildFeedbackPayload(trimmedSnapshot, lang);
+      await addDoc(collection(db, 'feedback'), {
+        ...payload,
+        createdAt: serverTimestamp(),
+      });
+      setSubmittedRecord(trimmedSnapshot);
+      setFormValues({
+        name: '',
+        email: '',
+        topic: copy.topics[0],
+        message: '',
+      });
+    } catch (error) {
+      handleFirestoreError(error, OperationType.CREATE, 'feedback');
+      setSubmitError(copy.saveErrorFallback);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -85,7 +113,7 @@ export function DeveloperFaqSection({ lang, copy }: DeveloperFaqSectionProps) {
         {/* FAQ Accordion */}
         <div id="faq" className="scroll-mt-24">
           <div className="max-w-2xl" data-aos="fade-up">
-            <p className="bg-gradient-to-r from-[#0288D1] to-[#06B6D4] bg-clip-text text-xs font-semibold tracking-wide text-transparent">
+            <p className="bg-gradient-to-r from-[#6D28D9] to-[#A21CAF] dark:from-[#C084FC] dark:to-[#F472B6] bg-clip-text text-xs font-semibold tracking-wide text-transparent">
               {copy.faqKicker}
             </p>
             <h2
@@ -111,7 +139,7 @@ export function DeveloperFaqSection({ lang, copy }: DeveloperFaqSectionProps) {
                     aria-controls={`faq-panel-${item.id}`}
                     id={`faq-trigger-${item.id}`}
                     onClick={() => toggleFaq(item.id)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-white/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0288D1] dark:hover:bg-white/5"
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-white/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#6D28D9] dark:hover:bg-white/5"
                   >
                     <span className="font-display text-base font-semibold text-[#0F172A] sm:text-lg dark:text-white">
                       {item.question}
@@ -119,7 +147,7 @@ export function DeveloperFaqSection({ lang, copy }: DeveloperFaqSectionProps) {
                     <ChevronDown
                       aria-hidden="true"
                       className={`h-5 w-5 shrink-0 text-slate-500 transition-transform duration-150 dark:text-slate-400 ${
-                        isOpen ? 'rotate-180 text-[#0288D1] dark:text-[#06B6D4]' : ''
+                        isOpen ? 'rotate-180 text-[#6D28D9] dark:text-[#C084FC]' : ''
                       }`}
                     />
                   </button>
@@ -148,7 +176,7 @@ export function DeveloperFaqSection({ lang, copy }: DeveloperFaqSectionProps) {
           {/* Creator Profile Card */}
           <div className="flex min-w-0 flex-col justify-between lg:col-span-5">
             <div>
-              <p className="bg-gradient-to-r from-[#0288D1] to-[#06B6D4] bg-clip-text text-xs font-semibold tracking-wide text-transparent">
+              <p className="bg-gradient-to-r from-[#6D28D9] to-[#A21CAF] dark:from-[#C084FC] dark:to-[#F472B6] bg-clip-text text-xs font-semibold tracking-wide text-transparent">
                 {copy.creatorKicker}
               </p>
               <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl dark:text-white">
@@ -172,11 +200,11 @@ export function DeveloperFaqSection({ lang, copy }: DeveloperFaqSectionProps) {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="glass-card-subtle inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-4 py-2.5 text-xs font-semibold text-[#0F172A] transition-colors hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0288D1] dark:text-white dark:hover:bg-white/10"
+                className="glass-card-subtle inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-4 py-2.5 text-xs font-semibold text-[#0F172A] transition-colors hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9] dark:text-white dark:hover:bg-white/10"
               >
                 {copiedEmail ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-[#0288D1] dark:text-[#06B6D4]" />
+                    <Check className="h-3.5 w-3.5 text-[#6D28D9] dark:text-[#C084FC]" />
                     <span>{copy.copiedEmailLabel}</span>
                   </>
                 ) : (
@@ -189,7 +217,7 @@ export function DeveloperFaqSection({ lang, copy }: DeveloperFaqSectionProps) {
 
               <a
                 href="mailto:rhpro111@gmail.com?subject=OmniDownloader%20Feedback"
-                className="soft-gradient-cta inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-4 py-2.5 text-xs font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                className="soft-gradient-cta inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-4 py-2.5 text-xs font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C084FC]"
               >
                 <Mail className="h-3.5 w-3.5" />
                 <span>{copy.emailCreatorLabel}</span>
@@ -207,9 +235,9 @@ export function DeveloperFaqSection({ lang, copy }: DeveloperFaqSectionProps) {
             {submittedRecord ? (
               <div
                 role="status"
-                className="mt-6 rounded-xl border border-[#0288D1]/30 bg-[#0288D1]/10 p-5 dark:border-[#06B6D4]/30 dark:bg-[#06B6D4]/10"
+                className="mt-6 rounded-xl border border-[#6D28D9]/30 bg-[#6D28D9]/10 p-5 dark:border-[#C084FC]/30 dark:bg-[#C084FC]/10"
               >
-                <p className="font-display text-base font-semibold text-[#0288D1] dark:text-[#06B6D4]">
+                <p className="font-display text-base font-semibold text-[#6D28D9] dark:text-[#C084FC]">
                   {copy.successTitle}
                 </p>
                 <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">
@@ -220,14 +248,17 @@ export function DeveloperFaqSection({ lang, copy }: DeveloperFaqSectionProps) {
                   <span className="font-mono">rhpro111@gmail.com</span>
                   {copy.successAddressSuffix ? ` ${copy.successAddressSuffix}` : '.'}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-3">
+                <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                  {copy.optionalMailNote}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-3">
                   <a
                     href={`mailto:rhpro111@gmail.com?subject=${encodeURIComponent(
                       `[OmniDownloader] ${submittedRecord.topic}`
                     )}&body=${encodeURIComponent(
                       `From: ${submittedRecord.name} (${submittedRecord.email})\n\n${submittedRecord.message}`
                     )}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#0288D1] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0277BD]"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#6D28D9] px-4 py-2 text-xs font-semibold text-white hover:bg-[#5B21B6]"
                   >
                     <Mail className="h-3.5 w-3.5" />
                     {copy.openMailLabel}
@@ -260,7 +291,7 @@ export function DeveloperFaqSection({ lang, copy }: DeveloperFaqSectionProps) {
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'contact-name-error' : undefined}
                       placeholder={copy.namePlaceholder}
-                      className="mt-1.5 w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0288D1] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#06B6D4]"
+                      className="mt-1.5 w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#6D28D9] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#C084FC]"
                     />
                     {errors.name && (
                       <p
@@ -288,7 +319,7 @@ export function DeveloperFaqSection({ lang, copy }: DeveloperFaqSectionProps) {
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? 'contact-email-error' : undefined}
                       placeholder={copy.emailPlaceholder}
-                      className="mt-1.5 w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0288D1] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#06B6D4]"
+                      className="mt-1.5 w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#6D28D9] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#C084FC]"
                     />
                     {errors.email && (
                       <p
@@ -315,7 +346,7 @@ export function DeveloperFaqSection({ lang, copy }: DeveloperFaqSectionProps) {
                     onChange={(e) => handleChange('topic', e.target.value)}
                     aria-invalid={Boolean(errors.topic)}
                     aria-describedby={errors.topic ? 'contact-topic-error' : undefined}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0288D1] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:border-[#06B6D4]"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#6D28D9] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:border-[#C084FC]"
                   >
                     {copy.topics.map((topicOption) => (
                       <option key={topicOption} value={topicOption}>
@@ -349,7 +380,7 @@ export function DeveloperFaqSection({ lang, copy }: DeveloperFaqSectionProps) {
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={errors.message ? 'contact-message-error' : undefined}
                     placeholder={copy.messagePlaceholder}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0288D1] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#06B6D4]"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#6D28D9] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#C084FC]"
                   />
                   {errors.message && (
                     <p
@@ -361,16 +392,46 @@ export function DeveloperFaqSection({ lang, copy }: DeveloperFaqSectionProps) {
                   )}
                 </div>
 
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-300/70 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700 dark:border-rose-500/40 dark:bg-rose-950/30 dark:text-rose-300"
+                  >
+                    <span>{submitError}</span>
+                    <a
+                      href={`mailto:rhpro111@gmail.com?subject=${encodeURIComponent(
+                        `[OmniDownloader] ${formValues.topic}`
+                      )}&body=${encodeURIComponent(
+                        `From: ${formValues.name} (${formValues.email})\n\n${formValues.message}`
+                      )}`}
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 font-semibold text-white hover:bg-rose-700"
+                    >
+                      <Mail className="h-3.5 w-3.5" />
+                      {copy.openMailLabel}
+                    </a>
+                  </div>
+                )}
+
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <span className="text-xs text-slate-500 dark:text-slate-400">
                     {copy.draftHint}
                   </span>
                   <button
                     type="submit"
-                    className="soft-gradient-cta inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#0288D1]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
+                    disabled={submitting}
+                    className="soft-gradient-cta inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#6D28D9]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C084FC] disabled:cursor-not-allowed disabled:opacity-70"
                   >
-                    <Send className="h-4 w-4" />
-                    {copy.submitLabel}
+                    {submitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        {copy.savingLabel}
+                      </>
+                    ) : (
+                      <>
+                        <Send className="h-4 w-4" />
+                        {copy.submitLabel}
+                      </>
+                    )}
                   </button>
                 </div>
               </form>

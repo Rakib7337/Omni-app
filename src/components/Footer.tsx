@@ -6,9 +6,16 @@ interface FooterProps {
   copy: LocalizedContent['footer'];
   release: ApkReleaseInfo;
   onNavigate: (sectionId: string) => void;
+  onOpenReleaseNotes: () => void;
 }
 
-export function Footer({ navItems, copy, release, onNavigate }: FooterProps) {
+export function Footer({
+  navItems,
+  copy,
+  release,
+  onNavigate,
+  onOpenReleaseNotes,
+}: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -32,7 +39,7 @@ export function Footer({ navItems, copy, release, onNavigate }: FooterProps) {
             href={release.downloadUrl}
             download={release.filename}
             rel="noopener noreferrer"
-            className="download-gradient-cta inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-700/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#059669]"
+            className="download-gradient-cta inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-orange-700/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2410C]"
           >
             {copy.ctaButton}
             <ArrowRight className="h-4 w-4" />
@@ -41,7 +48,7 @@ export function Footer({ navItems, copy, release, onNavigate }: FooterProps) {
       </div>
 
       {/* Quiet Dynamic Footer */}
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-10 pb-24 sm:px-6 md:pb-10 lg:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-slate-200/80 pb-8 md:flex-row md:items-center dark:border-slate-800/80">
           <div>
             <p className="font-display text-base font-bold text-[#0F172A] dark:text-white">
@@ -51,7 +58,7 @@ export function Footer({ navItems, copy, release, onNavigate }: FooterProps) {
               {copy.builtByPrefix}{' '}
               <a
                 href="mailto:rhpro111@gmail.com"
-                className="text-[#0288D1] hover:underline dark:text-[#06B6D4]"
+                className="text-[#6D28D9] hover:underline dark:text-[#C084FC]"
               >
                 rhpro111@gmail.com
               </a>
@@ -72,6 +79,13 @@ export function Footer({ navItems, copy, release, onNavigate }: FooterProps) {
                 {item.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={onOpenReleaseNotes}
+              className="text-xs font-semibold text-[#6D28D9] transition-colors hover:underline dark:text-[#C084FC]"
+            >
+              {copy.releaseNotesLinkLabel}
+            </button>
           </nav>
         </div>
 

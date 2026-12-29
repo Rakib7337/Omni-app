@@ -62,6 +62,12 @@ export interface LocalizedContent {
     mobileNavAria: string;
     openMenuAria: string;
     closeMenuAria: string;
+    switchToEnAria: string;
+    switchToBnAria: string;
+    switchToDarkAria: string;
+    switchToLightAria: string;
+    langToggleTextBn: string;
+    langToggleTextEn: string;
   };
   hero: {
     metaParts: [string, string, string];
@@ -79,6 +85,7 @@ export interface LocalizedContent {
     secondaryCta: string;
     footnote: string;
     primaryMockupAlt: string;
+    inspectHint: string;
     trustStats: TrustStat[];
   };
   featuresSection: {
@@ -87,7 +94,17 @@ export interface LocalizedContent {
     subtitle: string;
     filterAria: string;
     allScreensLabel: string;
+    inspectButtonLabel: string;
     items: AppFeatureShowcase[];
+  };
+  lightbox: {
+    dialogAria: string;
+    closeAria: string;
+    prevAria: string;
+    nextAria: string;
+    zoomInLabel: string;
+    zoomOutLabel: string;
+    hintText: string;
   };
   whySwitchSection: {
     kicker: string;
@@ -113,15 +130,57 @@ export interface LocalizedContent {
     heading: string;
     description: string;
     downloadCta: string;
+    releaseNotesBtnLabel: string;
     downloadingPrefix: string;
     downloadingSuffix: string;
+    qrTitle: string;
+    qrSubtitle: string;
+    copyUrlLabel: string;
+    copiedUrlLabel: string;
     detailsTitle: string;
     installerFileLabel: string;
     appVersionLabel: string;
     compatibilityLabel: string;
     stepsTitle: string;
+    stepsProgressLabel: string;
     steps: [string, string, string];
+    troubleshootingTitle: string;
+    troubleshootingItems: FaqItem[];
+    releaseNotes: {
+      dialogAria: string;
+      closeAria: string;
+      kicker: string;
+      title: string;
+      dateLabel: string;
+      dateValue: string;
+      summary: string;
+      sections: {
+        heading: string;
+        bullets: string[];
+      }[];
+      verifyLinkLabel: string;
+    };
     release: ApkReleaseInfo;
+  };
+  mobileBar: {
+    subtitle: string;
+    ctaLabel: string;
+  };
+  securitySection: {
+    kicker: string;
+    heading: string;
+    description: string;
+    providerLabel: string;
+    ctaLabel: string;
+    copyHashLabel: string;
+    copiedHashLabel: string;
+    detailsHeading: string;
+    statusLabel: string;
+    statusValue: string;
+    sourceLabel: string;
+    shaLabel: string;
+    sha256: string;
+    proofUrl: string;
   };
   faqAndCreatorSection: {
     faqKicker: string;
@@ -146,10 +205,13 @@ export interface LocalizedContent {
     messagePlaceholder: string;
     draftHint: string;
     submitLabel: string;
+    savingLabel: string;
+    saveErrorFallback: string;
     successTitle: string;
     successThanksPrefix: string;
     successTopicNoteMiddle: string;
     successAddressSuffix: string;
+    optionalMailNote: string;
     openMailLabel: string;
     sendAnotherLabel: string;
   };
@@ -157,6 +219,7 @@ export interface LocalizedContent {
     ctaHeading: string;
     ctaSubtitle: string;
     ctaButton: string;
+    releaseNotesLinkLabel: string;
     builtByPrefix: string;
     footerNavAria: string;
     copyrightSuffix: string;
@@ -173,6 +236,10 @@ export const APK_RELEASE_BASE = {
   downloadUrl:
     'https://github.com/Rakib7337/Omni-app/releases/download/v1.0.11/app-arm64-v8a-release.apk',
 };
+
+const VIRUSTOTAL_SHA256 =
+  '13dba9bc773437b2ae75a1075377fc9599bb69b964ff2b194a50503194995b47';
+const VIRUSTOTAL_PROOF_URL = `https://www.virustotal.com/gui/file/${VIRUSTOTAL_SHA256}?nocache=1`;
 
 export const NAV_ITEMS: NavItem[] = [
   { id: 'features', label: 'Features', href: '#features' },
@@ -197,6 +264,12 @@ const BN_CONTENT: LocalizedContent = {
     mobileNavAria: 'মোবাইল নেভিগেশন',
     openMenuAria: 'নেভিগেশন মেনু খুলুন',
     closeMenuAria: 'নেভিগেশন মেনু বন্ধ করুন',
+    switchToEnAria: 'ভাষা ইংরেজিতে পরিবর্তন করুন',
+    switchToBnAria: 'ভাষা বাংলায় পরিবর্তন করুন',
+    switchToDarkAria: 'ডার্ক থিম চালু করুন',
+    switchToLightAria: 'লাইট থিম চালু করুন',
+    langToggleTextBn: 'বাংলা',
+    langToggleTextEn: 'EN',
   },
   hero: {
     metaParts: ['অ্যান্ড্রয়েড অ্যাপ', 'বিজ্ঞাপন-মুক্ত দেখা', '4K ভিডিও, MP3 ও ক্লিপ স্টুডিও'],
@@ -216,6 +289,7 @@ const BN_CONTENT: LocalizedContent = {
     footnote: 'Android 8.0+ · সম্পূর্ণ ফ্রি · সাইন-আপের প্রয়োজন নেই',
     primaryMockupAlt:
       'OmniDownloader অ্যান্ড্রয়েড অ্যাপের হোম স্ক্রিন যেখানে লিংক পেস্ট কার্ড এবং জনপ্রিয় সমর্থিত প্ল্যাটফর্মগুলো দেখা যাচ্ছে',
+    inspectHint: 'বড় করে দেখতে ট্যাপ করুন',
     trustStats: [
       {
         label: 'সমর্থিত সাইট',
@@ -246,6 +320,7 @@ const BN_CONTENT: LocalizedContent = {
       'প্রতিদিন ব্যবহার করার আসল অ্যাপ স্ক্রিনগুলো দেখুন — লিংক পেস্ট করে ফরম্যাট বাছাই থেকে শুরু করে বিজ্ঞাপন-মুক্ত ফিড দেখা এবং অফলাইন লাইব্রেরি সাজানো পর্যন্ত।',
     filterAria: 'অ্যাপের স্ক্রিন ফিল্টার করুন',
     allScreensLabel: 'সব স্ক্রিন',
+    inspectButtonLabel: 'বড় করে দেখুন',
     items: [
       {
         id: 'saver',
@@ -269,16 +344,16 @@ const BN_CONTENT: LocalizedContent = {
         tabLabel: 'কোয়ালিটি পিকার',
         index: '০২.',
         title: 'সঠিক ভিডিও ও অডিও ফরম্যাট পিকার',
-        subtitle: 'সেভ করার আগেই Video + Audio বা Audio Only বেছে নিন',
+        subtitle: 'সেভ করার আগেই ভিডিও + অডিও বা শুধু অডিও বেছে নিন',
         description:
           'সেভ করার আগে ক্লিপের দৈর্ঘ্য, ক্যাপশন ও চ্যাপ্টার দেখে নিন। ফুল HD/4K ভিডিও অথবা পছন্দের বিটরেটে সরাসরি MP3, M4A, OPUS বা FLAC ফরম্যাটে এক্সপোর্ট করুন।',
         imageSrc: `${BASE_URL}assets/aistudio/Screenshot_20261125-094305_d4891960.png`,
         imageAlt:
-          'OmniDownloader ডাউনলোড ফরম্যাট স্ক্রিন যেখানে Video, Audio Only, MP3, M4A, OPUS ও FLAC অপশন রয়েছে',
+          'OmniDownloader ডাউনলোড ফরম্যাট স্ক্রিন যেখানে ভিডিও, শুধু অডিও, MP3, M4A, OPUS ও FLAC অপশন রয়েছে',
         highlights: [
-          'তাৎক্ষণিক Video + Audio বা Audio Only সুইচার',
+          'তাৎক্ষণিক ভিডিও + অডিও বা শুধু অডিও সুইচার',
           'MP3, M4A, OPUS বা লসলেস FLAC অডিও এক্সপোর্ট',
-          '৩২০ kbps থেকে 4K পর্যন্ত পছন্দের কোয়ালিটি নির্বাচন',
+          '320kbps থেকে 4K পর্যন্ত পছন্দের কোয়ালিটি নির্বাচন',
         ],
       },
       {
@@ -286,14 +361,14 @@ const BN_CONTENT: LocalizedContent = {
         tabLabel: 'বিজ্ঞাপন-মুক্ত ফিড',
         index: '০৩.',
         title: 'বিজ্ঞাপন-মুক্ত ভিডিও ফিড ও টপিক ট্যাব',
-        subtitle: 'For You, Music, Gaming ও Tech দেখুন নির্বিঘ্নে',
+        subtitle: 'আপনার জন্য, মিউজিক, গেমিং ও টেক দেখুন নির্বিঘ্নে',
         description:
-          'প্রি-রোল বিজ্ঞাপন, স্পন্সরড কার্ড বা সাইন-ইনের ঝামেলা ছাড়াই Music, Gaming, Tech এবং For You ট্যাবে ট্রেন্ডিং ক্লিপ ও চ্যানেল উপভোগ করুন।',
+          'প্রি-রোল বিজ্ঞাপন, স্পন্সরড কার্ড বা সাইন-ইনের ঝামেলা ছাড়াই মিউজিক, গেমিং, টেক এবং আপনার জন্য ট্যাবে ট্রেন্ডিং ক্লিপ ও চ্যানেল উপভোগ করুন।',
         imageSrc: `${BASE_URL}assets/aistudio/Screenshot_20261125-093815_4d5f2d65.png`,
         imageAlt:
-          'OmniDownloader বিজ্ঞাপন-মুক্ত YouTube ফিড স্ক্রিন যেখানে For You, Music, Gaming ও Tech ট্যাব দেখা যাচ্ছে',
+          'OmniDownloader বিজ্ঞাপন-মুক্ত ভিডিও ফিড স্ক্রিন যেখানে আপনার জন্য, মিউজিক, গেমিং ও টেক ট্যাব দেখা যাচ্ছে',
         highlights: [
-          'For You, Music, Gaming ও Tech-এর পরিচ্ছন্ন টপিক ট্যাব',
+          'আপনার জন্য, মিউজিক, গেমিং ও টেক-এর পরিচ্ছন্ন টপিক ট্যাব',
           'প্রি-রোল বিজ্ঞাপন বা বিরক্তিকর প্রোমোটেড কার্ড নেই',
           'বিল্ট-ইন ফিড সার্চ, রিফ্রেশ ও পছন্দ সেটিংস',
         ],
@@ -311,11 +386,20 @@ const BN_CONTENT: LocalizedContent = {
           'OmniDownloader অফলাইন লাইব্রেরি স্ক্রিন যেখানে সেভ করা মিডিয়া, স্টোরেজ তথ্য ও দ্রুত অ্যাকশন দেখা যাচ্ছে',
         highlights: [
           'ডুপ্লিকেট ফাইল শনাক্তকরণসহ স্টোরেজ সামারি বার',
-          'Videos, Audios ও Newest-এর জন্য তাৎক্ষণিক ফিল্টার চিপস',
-          'বিল্ট-ইন প্লে, এডিট টুলস, অডিও এক্সট্র্যাক্ট ও কুইক শেয়ার',
+          'ভিডিওসমূহ, অডিওসমূহ ও সর্বশেষ-এর তাৎক্ষণিক ফিল্টার',
+          'বিল্ট-ইন প্লে, এডিট টুলস, অডিও এক্সট্র্যাক্ট ও দ্রুত শেয়ার',
         ],
       },
     ],
+  },
+  lightbox: {
+    dialogAria: 'অ্যাপ স্ক্রিনশট ভিউয়ার',
+    closeAria: 'স্ক্রিনশট ভিউয়ার বন্ধ করুন',
+    prevAria: 'আগের স্ক্রিনশট',
+    nextAria: 'পরের স্ক্রিনশট',
+    zoomInLabel: 'জুম করুন',
+    zoomOutLabel: 'স্বাভাবিক মাপ',
+    hintText: 'কীবোর্ডে ← → চাপুন স্ক্রিন বদলাতে · Esc বন্ধ করতে',
   },
   whySwitchSection: {
     kicker: 'কেন OmniDownloader ব্যবহার করবেন?',
@@ -404,24 +488,117 @@ const BN_CONTENT: LocalizedContent = {
     description:
       'ভিডিও ও প্লেলিস্ট সেভার, বিজ্ঞাপন-মুক্ত ভিডিও ফিড, পরিচ্ছন্ন মোবাইল ব্রাউজার এবং অফলাইন লাইব্রেরি টুলসসহ আধুনিক 64-bit অ্যান্ড্রয়েড APK।',
     downloadCta: 'APK ডাউনলোড',
+    releaseNotesBtnLabel: 'রিলিজ নোট দেখুন',
     downloadingPrefix: 'ডাউনলোড হচ্ছে',
     downloadingSuffix: '— ইনস্টল করতে আপনার অ্যান্ড্রয়েড নোটিফিকেশন থেকে ফাইলটি খুলুন।',
+    qrTitle: 'ফোনে স্ক্যান করে ডাউনলোড করুন',
+    qrSubtitle: 'অ্যান্ড্রয়েড ক্যামেরা দিয়ে QR কোড স্ক্যান করে সরাসরি APK নিন',
+    copyUrlLabel: 'লিংক কপি করুন',
+    copiedUrlLabel: 'লিংক কপি হয়েছে',
     detailsTitle: 'অ্যাপের তথ্য ও দ্রুত ইনস্টল',
     installerFileLabel: 'ইনস্টলার ফাইল',
     appVersionLabel: 'অ্যাপ ভার্সন',
     compatibilityLabel: 'সামঞ্জস্যতা',
-    stepsTitle: '৩টি সহজ ধাপে প্রস্তুত',
+    stepsTitle: '৩টি সহজ ধাপে প্রস্তুত (চেক করে নিন)',
+    stepsProgressLabel: 'সম্পন্ন',
     steps: [
       'উপরের APK ডাউনলোড বাটনে ট্যাপ করুন',
       'আপনার ফোনে ডাউনলোড করা ফাইলটি খুলুন',
       'এখনই বিজ্ঞাপন ছাড়া দেখা ও সেভ করা শুরু করুন',
     ],
+    troubleshootingTitle: 'ইনস্টল করতে সমস্যা হচ্ছে?',
+    troubleshootingItems: [
+      {
+        id: 'unknown-apps',
+        question: '“Install unknown apps” অনুমতি চাইলে কী করব?',
+        answer:
+          'Android নোটিফিকেশন বা Settings → Apps → Special app access → Install unknown apps থেকে আপনার ব্রাউজার বা ফাইল ম্যানেজারের জন্য অনুমতি চালু করে আবার APK-তে ট্যাপ করুন।',
+      },
+      {
+        id: 'play-protect',
+        question: 'Google Play Protect সতর্কবার্তা দেখালে কী করব?',
+        answer:
+          'প্লে স্টোরের বাইরের যেকোনো APK-তে Android সাধারণভাবে এটি দেখায়। নিচের VirusTotal রিপোর্ট ও SHA-256 হ্যাশ মিলিয়ে নিশ্চিত হয়ে “More details → Install anyway” চাপুন।',
+      },
+      {
+        id: 'arm64-check',
+        question: '“App not installed” দেখালে কী পরীক্ষা করবেন?',
+        answer:
+          'নিশ্চিত করুন আপনার ফোনটি Android 8.0+ এবং 64-bit (arm64-v8a) আর্কিটেকচার সমর্থিত, ফোনে পর্যাপ্ত স্টোরেজ আছে এবং পুরোনো কোনো ভিন্ন সিগনেচারের ভার্সন থাকলে সেটি আগে আনইনস্টল করুন।',
+      },
+    ],
+    releaseNotes: {
+      dialogAria: 'v1.0.11 রিলিজ নোট',
+      closeAria: 'রিলিজ নোট বন্ধ করুন',
+      kicker: 'রিলিজ নোট · v1.0.11',
+      title: 'OmniDownloader v1.0.11-এ যা নতুন ও মূল সুবিধা',
+      dateLabel: 'প্রকাশের তারিখ',
+      dateValue: '২৯ ডিসেম্বর, ২০২৬',
+      summary:
+        'একটি পরিচ্ছন্ন Material Design 3 অ্যান্ড্রয়েড অ্যাপেই এক-ট্যাপ ভিডিও ও প্লেলিস্ট সেভিং, বিজ্ঞাপন-মুক্ত ফিড, পরিচ্ছন্ন ব্রাউজিং ও অফলাইন মিডিয়া এডিটিং — সাইন-আপ ছাড়াই।',
+      sections: [
+        {
+          heading: '১. এক-ট্যাপ লিংক ও প্ল্যাটফর্ম সেভার',
+          bullets: [
+            'সিঙ্গেল বা ব্যাচ মোডে লিংক পেস্ট ও কপি করা লিংক স্বয়ংক্রিয়ভাবে শনাক্তকরণ।',
+            'YouTube, TikTok, Instagram, Bilibili, Dailymotion, X, Reddit, Vimeo সহ ১,০০০+ সাইটের দ্রুত শর্টকাট।',
+            'লিংক সেভার কার্ড থেকেই সরাসরি পরিচ্ছন্ন ইন-অ্যাপ ব্রাউজারে যাওয়ার সুযোগ।',
+          ],
+        },
+        {
+          heading: '২. সঠিক ভিডিও ও অডিও ফরম্যাট পিকার',
+          bullets: [
+            'ডাউনলোডের আগেই ভিডিও + অডিও বা শুধু অডিও মোড পরিবর্তন এবং চ্যাপ্টার/ক্যাপশন প্রিভিউ।',
+            'সরাসরি MP3, M4A, OPUS অথবা লসলেস FLAC ফরম্যাটে অডিও এক্সপোর্ট।',
+            '4K Ultra HD, 1080p Full HD এবং সর্বোচ্চ 320kbps অডিও বিটরেট নির্বাচন।',
+          ],
+        },
+        {
+          heading: '৩. বিজ্ঞাপন-মুক্ত ফিড ও মিনি-প্লেয়ার',
+          bullets: [
+            'প্রি-রোল বিজ্ঞাপন ছাড়াই আপনার জন্য, সব, মিউজিক, গেমিং ও টেক ট্যাব ব্রাউজ করুন।',
+            'স্পন্সর অংশ স্বয়ংক্রিয় স্কিপ, Picture-in-Picture ও ব্যাকগ্রাউন্ড প্লেব্যাক।',
+            'বিল্ট-ইন ফিড সার্চ ও পছন্দ সেটিংস যা কেবল আপনার ডিভাইসেই সংরক্ষিত থাকে।',
+          ],
+        },
+        {
+          heading: '৪. পরিচ্ছন্ন ব্রাউজার ও অফলাইন লাইব্রেরি',
+          bullets: [
+            'পপ-আপ ছাড়া ব্রাউজ করে পেজের ভিডিও এক ট্যাপেই সেভ করুন।',
+            'স্টোরেজ ব্যবহার ট্র্যাকিং, ডুপ্লিকেট ফাইল শনাক্তকরণ ও দ্রুত ফিল্টার (সব, ভিডিওসমূহ, অডিওসমূহ, সর্বশেষ)।',
+            'লাইব্রেরি কার্ড থেকেই প্লে, ক্লিপ ট্রিম, অডিও এক্সট্র্যাক্ট, রিনেম ও শেয়ার করুন।',
+          ],
+        },
+      ],
+      verifyLinkLabel: 'VirusTotal রিপোর্ট যাচাই করুন',
+    },
     release: {
       ...APK_RELEASE_BASE,
       compatibility: 'Android 8.0+ (arm64-v8a)',
       notes:
         'আধুনিক 64-bit (arm64-v8a) অ্যান্ড্রয়েড APK যা Pixel, Samsung Galaxy, OnePlus, Xiaomi সহ Android 8.0+ ডিভাইসে চলে।',
     },
+  },
+  mobileBar: {
+    subtitle: 'Android 8.0+ · ফ্রি',
+    ctaLabel: 'ডাউনলোড',
+  },
+  securitySection: {
+    kicker: 'নিরাপত্তা যাচাই',
+    heading: 'কোনো সিকিউরিটি ভেন্ডর এই ফাইলটিকে ক্ষতিকর হিসেবে চিহ্নিত করেনি।',
+    description:
+      'ইনস্টল করার আগে নিচের VirusTotal রিপোর্টে ক্লিক করে অথবা SHA-256 ফাইল হ্যাশ মিলিয়ে নিজেই APK ফাইলটির নিরাপত্তা যাচাই করতে পারবেন।',
+    providerLabel: 'VirusTotal স্ক্যান রিপোর্ট',
+    ctaLabel: 'VirusTotal রিপোর্ট দেখুন',
+    copyHashLabel: 'SHA-256 কপি করুন',
+    copiedHashLabel: 'SHA-256 কপি হয়েছে',
+    detailsHeading: 'যাচাইকরণের তথ্য',
+    statusLabel: 'স্ক্যানের ফলাফল',
+    statusValue: 'নিরাপদ · কোনো হুমকি নেই',
+    sourceLabel: 'যাচাইকারী মাধ্যম',
+    shaLabel: 'SHA-256 ফাইল হ্যাশ',
+    sha256: VIRUSTOTAL_SHA256,
+    proofUrl: VIRUSTOTAL_PROOF_URL,
   },
   faqAndCreatorSection: {
     faqKicker: 'সাধারণ প্রশ্নোত্তর',
@@ -482,12 +659,15 @@ const BN_CONTENT: LocalizedContent = {
     ],
     messageLabel: 'বার্তা',
     messagePlaceholder: 'আপনার অ্যান্ড্রয়েড ভার্সন, ফোনের মডেল বা ফিচার আইডিয়া লিখুন...',
-    draftHint: 'আপনার ইমেইল অ্যাপে পাঠানোর জন্য প্রস্তুত খসড়া খুলবে',
-    submitLabel: 'বার্তা পাঠান',
-    successTitle: 'রাকিব হাসানের জন্য বার্তা প্রস্তুত',
+    draftHint: 'আপনার বার্তাটি নিরাপদে ডাটাবেসে সংরক্ষিত হবে',
+    submitLabel: 'মতামত পাঠান',
+    savingLabel: 'সংরক্ষণ হচ্ছে...',
+    saveErrorFallback: 'এই মুহূর্তে সংরক্ষণ করা যায়নি। নিচের মেইল বাটন দিয়ে সরাসরি পাঠাতে পারেন।',
+    successTitle: 'আপনার মতামত সফলভাবে সংরক্ষিত হয়েছে',
     successThanksPrefix: 'ধন্যবাদ,',
-    successTopicNoteMiddle: 'বিষয়ে আপনার বার্তাটি যাচাই করা হয়েছে এবং',
-    successAddressSuffix: 'ঠিকানায় পাঠানোর জন্য প্রস্তুত।',
+    successTopicNoteMiddle: 'বিষয়ে আপনার বার্তাটি আমাদের ডাটাবেসে সংরক্ষিত হয়েছে এবং রাকিব হাসান এটি পর্যালোচনা করবেন। প্রয়োজনে',
+    successAddressSuffix: 'ঠিকানায়ও সরাসরি ইমেইল করতে পারেন।',
+    optionalMailNote: 'চাইলে আপনার ইমেইল অ্যাপ থেকেও একটি কপি পাঠাতে পারেন:',
     openMailLabel: 'মেইল অ্যাপে খুলুন',
     sendAnotherLabel: 'আরেকটি বার্তা পাঠান',
   },
@@ -496,6 +676,7 @@ const BN_CONTENT: LocalizedContent = {
     ctaSubtitle:
       '4K ডাউনলোড, বিজ্ঞাপন-মুক্ত ভিডিও ফিড, পরিচ্ছন্ন ব্রাউজিং ও দ্রুত ক্লিপ এডিটিংয়ের জন্য একটিই সহজ অ্যাপ।',
     ctaButton: 'OmniDownloader ডাউনলোড করুন',
+    releaseNotesLinkLabel: 'v1.0.11 রিলিজ নোট',
     builtByPrefix: 'অ্যান্ড্রয়েডের জন্য নির্মিত · রাকিব হাসান —',
     footerNavAria: 'ফুটার নেভিগেশন',
     copyrightSuffix: 'OmniDownloader · রাকিব হাসান। সর্বস্বত্ব সংরক্ষিত।',
@@ -514,6 +695,12 @@ const EN_CONTENT: LocalizedContent = {
     mobileNavAria: 'Mobile navigation',
     openMenuAria: 'Open navigation menu',
     closeMenuAria: 'Close navigation menu',
+    switchToEnAria: 'Switch language to English',
+    switchToBnAria: 'Switch language to Bengali',
+    switchToDarkAria: 'Switch to dark theme',
+    switchToLightAria: 'Switch to light theme',
+    langToggleTextBn: 'বাংলা',
+    langToggleTextEn: 'EN',
   },
   hero: {
     metaParts: ['Android App', 'Ad-Free Watching', '4K Video, MP3 & Clip Studio'],
@@ -533,6 +720,7 @@ const EN_CONTENT: LocalizedContent = {
     footnote: 'Android 8.0+ · Free to use · No sign-up required',
     primaryMockupAlt:
       'OmniDownloader Android app home screen with link paste card and supported platforms',
+    inspectHint: 'Tap to inspect screen',
     trustStats: [
       { label: 'Supported Sites', value: '1,000+', detail: 'Save videos, reels, playlists & music' },
       { label: 'Distraction-Free', value: 'Ad-Free', detail: 'Watch & browse without annoying pop-ups' },
@@ -547,6 +735,7 @@ const EN_CONTENT: LocalizedContent = {
       'See the actual app screens you use every day — from pasting a link and picking formats to watching ad-free feeds and organizing your offline library.',
     filterAria: 'Filter app screens',
     allScreensLabel: 'All Screens',
+    inspectButtonLabel: 'Zoom preview',
     items: [
       {
         id: 'saver',
@@ -617,6 +806,15 @@ const EN_CONTENT: LocalizedContent = {
         ],
       },
     ],
+  },
+  lightbox: {
+    dialogAria: 'App screenshot viewer',
+    closeAria: 'Close screenshot viewer',
+    prevAria: 'Previous screenshot',
+    nextAria: 'Next screenshot',
+    zoomInLabel: 'Zoom in',
+    zoomOutLabel: 'Fit screen',
+    hintText: 'Use ← → keys to switch screens · Esc to close',
   },
   whySwitchSection: {
     kicker: 'Why Switch to OmniDownloader?',
@@ -705,24 +903,117 @@ const EN_CONTENT: LocalizedContent = {
     description:
       'Optimized 64-bit (arm64-v8a) Android APK with video and playlist saving, ad-free video feeds, clean mobile browsing, and offline library tools ready out of the box.',
     downloadCta: 'Download APK',
+    releaseNotesBtnLabel: 'View Release Notes',
     downloadingPrefix: 'Downloading',
     downloadingSuffix: '— open the file from your Android notifications to install.',
+    qrTitle: 'Scan on your phone',
+    qrSubtitle: 'Point your Android camera to download the APK directly',
+    copyUrlLabel: 'Copy APK URL',
+    copiedUrlLabel: 'URL Copied',
     detailsTitle: 'App Details & Quick Install',
     installerFileLabel: 'Installer File',
     appVersionLabel: 'App Version',
     compatibilityLabel: 'Compatibility',
-    stepsTitle: 'Ready in 3 quick steps',
+    stepsTitle: 'Ready in 3 quick steps (check as you go)',
+    stepsProgressLabel: 'done',
     steps: [
       'Tap Download APK above',
       'Open the downloaded file on your phone',
       'Start saving and watching ad-free right away',
     ],
+    troubleshootingTitle: 'Having trouble installing?',
+    troubleshootingItems: [
+      {
+        id: 'unknown-apps',
+        question: 'Asked for “Install unknown apps” permission?',
+        answer:
+          'Open Android Settings → Apps → Special app access → Install unknown apps, enable it for your browser or Files app, and tap the downloaded APK again.',
+      },
+      {
+        id: 'play-protect',
+        question: 'See a Google Play Protect prompt?',
+        answer:
+          'Android shows this for apps installed outside Google Play. After checking the VirusTotal report and SHA-256 hash below, tap “More details → Install anyway”.',
+      },
+      {
+        id: 'arm64-check',
+        question: 'Getting “App not installed” error?',
+        answer:
+          'Confirm your phone runs Android 8.0+ on 64-bit (arm64-v8a), check available free storage, and uninstall any older build signed with a different key first.',
+      },
+    ],
+    releaseNotes: {
+      dialogAria: 'v1.0.11 release notes',
+      closeAria: 'Close release notes',
+      kicker: 'Release Notes · v1.0.11',
+      title: 'What’s New & Core Highlights in v1.0.11',
+      dateLabel: 'Release Date',
+      dateValue: 'December 29, 2026',
+      summary:
+        'Brings together one-tap video and playlist saving, ad-free video feeds, clean mobile browsing, and quick offline media editing inside one Material Design 3 Android app—no sign-up required.',
+      sections: [
+        {
+          heading: '1. One-Tap Link & Platform Saver',
+          bullets: [
+            'Paste any supported URL or detect copied links automatically in Single or Batch mode.',
+            'Direct shortcuts for YouTube, TikTok, Instagram, Bilibili, Dailymotion, X, Reddit, Vimeo, and 1,000+ supported sites.',
+            'Jump straight into the clean in-app browser from the Link Saver card.',
+          ],
+        },
+        {
+          heading: '2. Exact Video & Audio Format Picker',
+          bullets: [
+            'Switch between Video + Audio or Audio Only before saving and preview duration, chapters, and captions.',
+            'Export directly to MP3, M4A, OPUS, or lossless FLAC audio.',
+            'Save 4K Ultra HD, 1080p Full HD, or high-bitrate audio up to 320 kbps.',
+          ],
+        },
+        {
+          heading: '3. Ad-Free Video Feeds & Mini-Player',
+          bullets: [
+            'Browse For You, All, Music, Gaming, and Tech tabs with zero pre-roll ads or promoted cards.',
+            'Automatic sponsor-break skipping with floating Picture-in-Picture and background playback.',
+            'Built-in feed search, manual refresh, and local preference controls.',
+          ],
+        },
+        {
+          heading: '4. Clean Mobile Browser & Offline Library',
+          bullets: [
+            'Browse websites without redirects or banners and save playable videos found on the page in one tap.',
+            'Track storage, detect duplicates automatically, and filter by All, Videos, Audios, or Newest.',
+            'Play, trim clips, extract audio, rename, or share files directly from every library card.',
+          ],
+        },
+      ],
+      verifyLinkLabel: 'Verify VirusTotal Report',
+    },
     release: {
       ...APK_RELEASE_BASE,
       compatibility: 'Android 8.0+ (arm64-v8a)',
       notes:
         'Optimized 64-bit (arm64-v8a) Android APK compatible with Pixel, Samsung Galaxy, OnePlus, Xiaomi, and other modern Android 8.0+ devices.',
     },
+  },
+  mobileBar: {
+    subtitle: 'Android 8.0+ · Free',
+    ctaLabel: 'Download',
+  },
+  securitySection: {
+    kicker: 'Security Verification',
+    heading: 'No security vendors flagged this file as malicious.',
+    description:
+      'Verify the released APK independently before installing by opening the public VirusTotal analysis report or comparing its SHA-256 file hash.',
+    providerLabel: 'Verified via VirusTotal',
+    ctaLabel: 'View VirusTotal Report',
+    copyHashLabel: 'Copy SHA-256',
+    copiedHashLabel: 'SHA-256 Copied',
+    detailsHeading: 'Scan Proof Details',
+    statusLabel: 'Detection Result',
+    statusValue: 'Clean · 0 Flags Reported',
+    sourceLabel: 'Proof Source',
+    shaLabel: 'SHA-256 File Hash',
+    sha256: VIRUSTOTAL_SHA256,
+    proofUrl: VIRUSTOTAL_PROOF_URL,
   },
   faqAndCreatorSection: {
     faqKicker: 'Frequently Asked Questions',
@@ -783,12 +1074,15 @@ const EN_CONTENT: LocalizedContent = {
     ],
     messageLabel: 'Message',
     messagePlaceholder: 'Share your Android version, phone model, or feature idea...',
-    draftHint: 'Opens ready-to-send draft in your email app',
-    submitLabel: 'Send Message',
-    successTitle: 'Message Ready for Rakib Hasan',
+    draftHint: 'Saved securely for Rakib to review',
+    submitLabel: 'Send Feedback',
+    savingLabel: 'Saving...',
+    saveErrorFallback: 'Could not save right now. You can send directly via your mail app below.',
+    successTitle: 'Feedback Saved Successfully',
     successThanksPrefix: 'Thanks,',
-    successTopicNoteMiddle: 'note has been validated and prepared for',
+    successTopicNoteMiddle: 'note has been saved to the database for Rakib Hasan to review. You can also reach out directly at',
     successAddressSuffix: '',
+    optionalMailNote: 'Optional: send a copy via your email app:',
     openMailLabel: 'Open in Mail App',
     sendAnotherLabel: 'Send Another Note',
   },
@@ -797,6 +1091,7 @@ const EN_CONTENT: LocalizedContent = {
     ctaSubtitle:
       'One simple app for 4K downloads, ad-free video feeds, clean browsing, and quick clip editing.',
     ctaButton: 'Download OmniDownloader',
+    releaseNotesLinkLabel: 'v1.0.11 Release Notes',
     builtByPrefix: 'Built for Android by Rakib Hasan —',
     footerNavAria: 'Footer navigation',
     copyrightSuffix: 'OmniDownloader · Rakib Hasan. All rights reserved.',

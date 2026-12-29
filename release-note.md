@@ -46,6 +46,14 @@ OmniDownloader **v1.0.11** brings together one-tap video and playlist saving, ad
 
 ---
 
+## Security Verification
+
+- **Result:** No security vendors flagged this file as malicious
+- **SHA-256:** `13dba9bc773437b2ae75a1075377fc9599bb69b964ff2b194a50503194995b47`
+- **VirusTotal Report:** [View VirusTotal Scan Report](https://www.virustotal.com/gui/file/13dba9bc773437b2ae75a1075377fc9599bb69b964ff2b194a50503194995b47?nocache=1)
+
+---
+
 ## Quick Install Steps
 
 1. Tap the **Download app-arm64-v8a-release.apk** link above.

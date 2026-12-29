@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "Feedback": {
+      "title": "Feedback",
+      "description": "User feedback, bug report, or feature request submitted from the OmniDownloader landing page.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Sender display name.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "description": "Sender reply email address (PII - admin read only).",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 120,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+        },
+        "topic": {
+          "type": "string",
+          "description": "Selected feedback topic.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "message": {
+          "type": "string",
+          "description": "Feedback or feature request details.",
+          "minLength": 15,
+          "maxLength": 1500
+        },
+        "lang": {
+          "type": "string",
+          "description": "Language active when the form was submitted.",
+          "enum": ["bn", "en"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Initial triage status forced to 'new' on creation.",
+          "enum": ["new", "reviewed", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned submission timestamp."
+        }
+      },
+      "required": ["name", "email", "topic", "message", "lang", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/feedback/{feedbackId}": {
+      "schema": {
+        "$ref": "#/entities/Feedback"
+      },
+      "description": "Public write-only feedback drop-box. PII (email, message) is never readable publicly; only verified admin accounts can read, update, or delete records."
+    }
+  }
+}

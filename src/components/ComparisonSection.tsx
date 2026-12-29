@@ -13,7 +13,7 @@ export function ComparisonSection({ copy }: ComparisonSectionProps) {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl" data-aos="fade-up">
-          <p className="bg-gradient-to-r from-[#0288D1] to-[#06B6D4] bg-clip-text text-xs font-semibold tracking-wide text-transparent">
+          <p className="bg-gradient-to-r from-[#6D28D9] to-[#A21CAF] dark:from-[#C084FC] dark:to-[#F472B6] bg-clip-text text-xs font-semibold tracking-wide text-transparent">
             {copy.kicker}
           </p>
           <h2
@@ -44,7 +44,7 @@ export function ComparisonSection({ copy }: ComparisonSectionProps) {
                 </th>
                 <th
                   scope="col"
-                  className="bg-gradient-to-r from-[#0288D1]/15 to-[#06B6D4]/15 px-6 py-4 font-display font-bold text-[#0288D1] dark:text-[#06B6D4]"
+                  className="bg-gradient-to-r from-[#6D28D9]/15 to-[#C084FC]/15 px-6 py-4 font-display font-bold text-[#6D28D9] dark:text-[#C084FC]"
                 >
                   {copy.headers.omni}
                 </th>
@@ -67,13 +67,13 @@ export function ComparisonSection({ copy }: ComparisonSectionProps) {
                   </td>
                   <td className="px-6 py-4 text-slate-600 dark:text-slate-400">
                     <span className="inline-flex items-start gap-2">
-                      <Minus className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                      <Minus className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-300" aria-hidden="true" />
                       <span>{row.basicPlayers}</span>
                     </span>
                   </td>
-                  <td className="bg-gradient-to-r from-[#0288D1]/8 to-[#06B6D4]/8 px-6 py-4 font-medium text-[#0F172A] dark:text-white">
+                  <td className="bg-gradient-to-r from-[#6D28D9]/8 to-[#C084FC]/8 px-6 py-4 font-medium text-[#0F172A] dark:text-white">
                     <span className="inline-flex items-start gap-2">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0288D1] dark:text-[#06B6D4]" aria-hidden="true" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#6D28D9] dark:text-[#C084FC]" aria-hidden="true" />
                       <span>{row.omniDownloader}</span>
                     </span>
                   </td>

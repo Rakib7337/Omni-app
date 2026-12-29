@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildFeedbackPayload,
   resolveActiveSection,
   resolveInitialLanguage,
   resolveInitialTheme,
   shouldShowScrollTop,
+  stepLightboxIndex,
   validateContactForm,
 } from './validation';
 
@@ -22,7 +24,7 @@ test('resolveInitialLanguage defaults to bn and respects en override', () => {
   assert.equal(resolveInitialLanguage('en'), 'en');
 });
 
-test('validateContactForm rejects empty and malformed inputs in both en and bn', () => {
+test('validateContactForm rejects empty, malformed, and oversized inputs in both en and bn', () => {
   const enResult = validateContactForm(
     {
       name: 'A',
@@ -54,6 +56,18 @@ test('validateContactForm rejects empty and malformed inputs in both en and bn',
   assert.match(bnResult.errors.email ?? '', /ইমেইল/);
   assert.match(bnResult.errors.topic ?? '', /বিষয়/);
   assert.match(bnResult.errors.message ?? '', /বার্তা|১৫/);
+
+  const longEmailResult = validateContactForm(
+    {
+      name: 'Samira Chen',
+      email: `${'a'.repeat(115)}@example.com`,
+      topic: 'General Question',
+      message: 'This is a valid length feedback message for testing email bounds.',
+    },
+    'en'
+  );
+  assert.equal(longEmailResult.valid, false);
+  assert.ok(longEmailResult.errors.email);
 });
 
 test('validateContactForm accepts valid contact submission', () => {
@@ -69,6 +83,34 @@ test('validateContactForm accepts valid contact submission', () => {
 
   assert.equal(result.valid, true);
   assert.deepEqual(result.errors, {});
+});
+
+test('buildFeedbackPayload trims fields and forces status to new', () => {
+  const payload = buildFeedbackPayload(
+    {
+      name: '  Rafi Ahmed ',
+      email: ' rafi@example.org  ',
+      topic: '  App Bug  ',
+      message: '  Playback stalled when switching feeds in landscape mode.  ',
+    },
+    'bn'
+  );
+
+  assert.deepEqual(payload, {
+    name: 'Rafi Ahmed',
+    email: 'rafi@example.org',
+    topic: 'App Bug',
+    message: 'Playback stalled when switching feeds in landscape mode.',
+    lang: 'bn',
+    status: 'new',
+  });
+});
+
+test('stepLightboxIndex wraps around cleanly in both directions', () => {
+  assert.equal(stepLightboxIndex(0, -1, 4), 3);
+  assert.equal(stepLightboxIndex(3, 1, 4), 0);
+  assert.equal(stepLightboxIndex(1, 1, 4), 2);
+  assert.equal(stepLightboxIndex(0, 1, 0), 0);
 });
 
 test('resolveActiveSection picks last section past scroll offset', () => {

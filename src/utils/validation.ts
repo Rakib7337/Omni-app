@@ -20,7 +20,27 @@ export interface ContactValidationResult {
   errors: ContactFormErrors;
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export interface FeedbackDocumentPayload {
+  name: string;
+  email: string;
+  topic: string;
+  message: string;
+  lang: AppLanguage;
+  status: 'new';
+}
+
+export const FEEDBACK_CONSTRAINTS = {
+  nameMin: 2,
+  nameMax: 80,
+  emailMin: 5,
+  emailMax: 120,
+  topicMin: 2,
+  topicMax: 100,
+  messageMin: 15,
+  messageMax: 1500,
+} as const;
+
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function resolveInitialTheme(savedValue: string | null | undefined): AppTheme {
   return savedValue === 'dark' ? 'dark' : 'light';
@@ -41,47 +61,55 @@ export function validateContactForm(
   const message = values.message.trim();
 
   if (lang === 'bn') {
-    if (name.length < 2) {
+    if (name.length < FEEDBACK_CONSTRAINTS.nameMin) {
       errors.name = 'আপনার নাম লিখুন (কমপক্ষে ২ অক্ষর)।';
-    } else if (name.length > 80) {
+    } else if (name.length > FEEDBACK_CONSTRAINTS.nameMax) {
       errors.name = 'নাম ৮০ অক্ষরের মধ্যে হতে হবে।';
     }
 
     if (!email) {
       errors.email = 'রাকিব উত্তর দেওয়ার জন্য একটি ইমেইল ঠিকানা লিখুন।';
-    } else if (!EMAIL_PATTERN.test(email)) {
-      errors.email = 'সঠিক ইমেইল ঠিকানা লিখুন (যেমন: alex@domain.com)।';
+    } else if (
+      email.length < FEEDBACK_CONSTRAINTS.emailMin ||
+      email.length > FEEDBACK_CONSTRAINTS.emailMax ||
+      !EMAIL_PATTERN.test(email)
+    ) {
+      errors.email = 'সঠিক ইমেইল ঠিকানা লিখুন (যেমন: rafi@domain.com)।';
     }
 
-    if (!topic) {
+    if (topic.length < FEEDBACK_CONSTRAINTS.topicMin || topic.length > FEEDBACK_CONSTRAINTS.topicMax) {
       errors.topic = 'একটি বিষয় নির্বাচন করুন।';
     }
 
-    if (message.length < 15) {
+    if (message.length < FEEDBACK_CONSTRAINTS.messageMin) {
       errors.message = 'আপনার অনুরোধ বা মতামত কমপক্ষে ১৫ অক্ষরে লিখুন।';
-    } else if (message.length > 1500) {
+    } else if (message.length > FEEDBACK_CONSTRAINTS.messageMax) {
       errors.message = 'বার্তা ১,৫০০ অক্ষরের মধ্যে হতে হবে।';
     }
   } else {
-    if (name.length < 2) {
+    if (name.length < FEEDBACK_CONSTRAINTS.nameMin) {
       errors.name = 'Enter your name (at least 2 characters).';
-    } else if (name.length > 80) {
+    } else if (name.length > FEEDBACK_CONSTRAINTS.nameMax) {
       errors.name = 'Name must be 80 characters or fewer.';
     }
 
     if (!email) {
       errors.email = 'Enter an email address so Rakib can reply.';
-    } else if (!EMAIL_PATTERN.test(email)) {
+    } else if (
+      email.length < FEEDBACK_CONSTRAINTS.emailMin ||
+      email.length > FEEDBACK_CONSTRAINTS.emailMax ||
+      !EMAIL_PATTERN.test(email)
+    ) {
       errors.email = 'Enter a valid email address (e.g. alex@domain.com).';
     }
 
-    if (!topic) {
+    if (topic.length < FEEDBACK_CONSTRAINTS.topicMin || topic.length > FEEDBACK_CONSTRAINTS.topicMax) {
       errors.topic = 'Select a message topic.';
     }
 
-    if (message.length < 15) {
+    if (message.length < FEEDBACK_CONSTRAINTS.messageMin) {
       errors.message = 'Provide at least 15 characters describing your request or feedback.';
-    } else if (message.length > 1500) {
+    } else if (message.length > FEEDBACK_CONSTRAINTS.messageMax) {
       errors.message = 'Message must be 1,500 characters or fewer.';
     }
   }
@@ -90,6 +118,25 @@ export function validateContactForm(
     valid: Object.keys(errors).length === 0,
     errors,
   };
+}
+
+export function buildFeedbackPayload(
+  values: ContactFormValues,
+  lang: AppLanguage
+): FeedbackDocumentPayload {
+  return {
+    name: values.name.trim(),
+    email: values.email.trim(),
+    topic: values.topic.trim(),
+    message: values.message.trim(),
+    lang,
+    status: 'new',
+  };
+}
+
+export function stepLightboxIndex(current: number, delta: number, total: number): number {
+  if (total <= 0) return 0;
+  return ((current + delta) % total + total) % total;
 }
 
 export interface SectionPosition {

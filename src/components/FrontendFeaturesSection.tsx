@@ -18,6 +18,7 @@ import {
   Smartphone,
   Tv,
   Zap,
+  ZoomIn,
   type LucideIcon,
 } from 'lucide-react';
 import type { AppFeatureShowcase, LocalizedContent } from '../data/omniData';
@@ -26,6 +27,7 @@ type FilterTab = 'all' | AppFeatureShowcase['id'];
 
 interface FrontendFeaturesSectionProps {
   copy: LocalizedContent['featuresSection'];
+  onOpenLightbox: (index: number) => void;
 }
 
 const FEATURE_META_ICONS: Record<
@@ -57,10 +59,14 @@ function ScreenshotPhoneFrame({
   imageSrc,
   imageAlt,
   title,
+  inspectLabel,
+  onInspect,
 }: {
   imageSrc: string;
   imageAlt: string;
   title: string;
+  inspectLabel: string;
+  onInspect: () => void;
 }) {
   return (
     <div className="relative mx-auto w-[220px] shrink-0 sm:w-[232px]">
@@ -78,8 +84,13 @@ function ScreenshotPhoneFrame({
         className="absolute top-28 -left-[2.5px] h-8 w-[2.5px] rounded-l-sm bg-slate-400/80 dark:bg-slate-700"
       />
 
-      {/* Sculpted Titanium Outer Rim */}
-      <div className="rounded-[38px] bg-gradient-to-br from-slate-200 via-white to-slate-400 p-[2.5px] shadow-[0_22px_50px_-14px_rgba(15,23,42,0.22)] ring-1 ring-slate-900/10 dark:from-slate-500/75 dark:via-slate-700/70 dark:to-slate-900 dark:ring-white/10 dark:shadow-[0_26px_55px_-14px_rgba(2,6,23,0.85)]">
+      {/* Sculpted Titanium Outer Rim (Interactive Button) */}
+      <button
+        type="button"
+        onClick={onInspect}
+        aria-label={`${inspectLabel}: ${title}`}
+        className="group block w-full rounded-[38px] bg-gradient-to-br from-slate-200 via-white to-slate-400 p-[2.5px] text-left shadow-[0_22px_50px_-14px_rgba(15,23,42,0.22)] ring-1 ring-slate-900/10 transition-transform duration-200 hover:-translate-y-1 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6D28D9] dark:from-slate-500/75 dark:via-slate-700/70 dark:to-slate-900 dark:ring-white/10 dark:shadow-[0_26px_55px_-14px_rgba(2,6,23,0.85)]"
+      >
         {/* Inner OLED Bezel */}
         <div className="rounded-[35.5px] bg-[#0B101B] p-[5.5px] ring-1 ring-inset ring-white/20">
           {/* Edge-to-Edge App Screen */}
@@ -89,7 +100,7 @@ function ScreenshotPhoneFrame({
               aria-hidden="true"
               className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center text-slate-500 dark:text-slate-400"
             >
-              <Smartphone className="h-7 w-7 text-[#0288D1] dark:text-[#06B6D4]" />
+              <Smartphone className="h-7 w-7 text-[#6D28D9] dark:text-[#C084FC]" />
               <span className="text-xs font-semibold">{title}</span>
             </div>
 
@@ -113,14 +124,23 @@ function ScreenshotPhoneFrame({
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 rounded-[30px] bg-gradient-to-tr from-transparent via-white/[0.03] to-white/[0.12]"
             />
+
+            {/* Interactive Zoom Cue */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full bg-slate-950/75 px-2.5 py-1.5 text-[11px] font-semibold text-white opacity-90 backdrop-blur-sm transition-opacity duration-150 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
+            >
+              <ZoomIn className="h-3.5 w-3.5" />
+              <span>{inspectLabel}</span>
+            </span>
           </div>
         </div>
-      </div>
+      </button>
     </div>
   );
 }
 
-export function FrontendFeaturesSection({ copy }: FrontendFeaturesSectionProps) {
+export function FrontendFeaturesSection({ copy, onOpenLightbox }: FrontendFeaturesSectionProps) {
   const [activeTab, setActiveTab] = useState<FilterTab>('all');
 
   const visibleFeatures =
@@ -134,7 +154,7 @@ export function FrontendFeaturesSection({ copy }: FrontendFeaturesSectionProps) 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end" data-aos="fade-up">
           <div className="max-w-xl">
-            <p className="bg-gradient-to-r from-[#0288D1] to-[#06B6D4] bg-clip-text text-xs font-semibold tracking-wide text-transparent">
+            <p className="bg-gradient-to-r from-[#6D28D9] to-[#A21CAF] dark:from-[#C084FC] dark:to-[#F472B6] bg-clip-text text-xs font-semibold tracking-wide text-transparent">
               {copy.kicker}
             </p>
             <h2
@@ -211,10 +231,10 @@ export function FrontendFeaturesSection({ copy }: FrontendFeaturesSectionProps) 
                 <div className="flex min-w-0 flex-col justify-between sm:col-span-6">
                   <div>
                     <div className="flex items-center gap-3">
-                      <span className="glass-card-subtle inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-[#0288D1] dark:text-[#06B6D4]">
+                      <span className="glass-card-subtle inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-[#6D28D9] dark:text-[#C084FC]">
                         <FeatureHeaderIcon className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <span className="font-mono text-sm font-semibold text-[#0288D1] dark:text-[#06B6D4]">
+                      <span className="font-mono text-sm font-semibold text-[#6D28D9] dark:text-[#C084FC]">
                         {feature.index}
                       </span>
                     </div>
@@ -237,7 +257,7 @@ export function FrontendFeaturesSection({ copy }: FrontendFeaturesSectionProps) 
                           key={highlight}
                           className="flex items-start gap-2.5 text-xs font-medium text-slate-700 dark:text-slate-200"
                         >
-                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#0288D1]/10 text-[#0288D1] dark:bg-[#06B6D4]/15 dark:text-[#06B6D4]">
+                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#6D28D9]/10 text-[#6D28D9] dark:bg-[#C084FC]/15 dark:text-[#C084FC]">
                             <HighlightIcon className="h-3.5 w-3.5" aria-hidden="true" />
                           </span>
                           <span className="leading-relaxed">{highlight}</span>
@@ -252,6 +272,11 @@ export function FrontendFeaturesSection({ copy }: FrontendFeaturesSectionProps) 
                     imageSrc={feature.imageSrc}
                     imageAlt={feature.imageAlt}
                     title={feature.title}
+                    inspectLabel={copy.inspectButtonLabel}
+                    onInspect={() => {
+                      const fullIdx = copy.items.findIndex((item) => item.id === feature.id);
+                      onOpenLightbox(fullIdx >= 0 ? fullIdx : 0);
+                    }}
                   />
                 </div>
               </article>

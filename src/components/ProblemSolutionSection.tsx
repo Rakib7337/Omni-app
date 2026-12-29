@@ -13,7 +13,7 @@ export function ProblemSolutionSection({ copy }: ProblemSolutionSectionProps) {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl" data-aos="fade-up">
-          <p className="bg-gradient-to-r from-[#0288D1] to-[#06B6D4] bg-clip-text text-xs font-semibold tracking-wide text-transparent">
+          <p className="bg-gradient-to-r from-[#6D28D9] to-[#A21CAF] dark:from-[#C084FC] dark:to-[#F472B6] bg-clip-text text-xs font-semibold tracking-wide text-transparent">
             {copy.kicker}
           </p>
           <h2
@@ -39,7 +39,7 @@ export function ProblemSolutionSection({ copy }: ProblemSolutionSectionProps) {
                 className={`${colSpan} glass-surface flex flex-col justify-between rounded-2xl border p-6 sm:p-8`}
               >
                 <div>
-                  <span className="font-mono text-sm font-semibold text-[#0288D1] dark:text-[#06B6D4]">
+                  <span className="font-mono text-sm font-semibold text-[#6D28D9] dark:text-[#C084FC]">
                     {item.index}
                   </span>
                   <p className="mt-3 text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -59,7 +59,7 @@ export function ProblemSolutionSection({ copy }: ProblemSolutionSectionProps) {
                       key={spec}
                       className="flex items-start gap-2 text-xs font-medium text-slate-700 dark:text-slate-200"
                     >
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0288D1] dark:text-[#06B6D4]" />
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6D28D9] dark:text-[#C084FC]" />
                       <span>{spec}</span>
                     </li>
                   ))}
