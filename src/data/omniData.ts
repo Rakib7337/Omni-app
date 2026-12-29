@@ -171,7 +171,7 @@ export const APK_RELEASE_BASE = {
   version: 'v1.0.1',
   filename: 'OmniDownloader_v1.0.1.apk',
   downloadUrl:
-    'https://github.com/Rakib7337/Omni-app/releases/download/Update/OmniDownloader_v1.0.1.apk',
+    'https://github.com/Rakib7337/Omni-app/releases/download/Release/app-arm64-v8a-release.apk',
 };
 
 export const NAV_ITEMS: NavItem[] = [
