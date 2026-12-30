@@ -106,6 +106,27 @@ export interface LocalizedContent {
     zoomOutLabel: string;
     hintText: string;
   };
+  infographicGuide: {
+    kicker: string;
+    heading: string;
+    subtitle: string;
+    stepLabelPrefix: string;
+    scrollHint: string;
+    inspectLabel: string;
+    steps: {
+      id: 'paste' | 'format' | 'watch' | 'library';
+      number: string;
+      title: string;
+      description: string;
+      statValue: string;
+      statLabel: string;
+      calloutTop: string;
+      calloutBottom: string;
+      imageSrc: string;
+      imageAlt: string;
+      lightboxIndex: number;
+    }[];
+  };
   whySwitchSection: {
     kicker: string;
     heading: string;
@@ -400,6 +421,73 @@ const BN_CONTENT: LocalizedContent = {
     zoomInLabel: 'জুম করুন',
     zoomOutLabel: 'স্বাভাবিক মাপ',
     hintText: 'কীবোর্ডে ← → চাপুন স্ক্রিন বদলাতে · Esc বন্ধ করতে',
+  },
+  infographicGuide: {
+    kicker: '৩ডি ব্যবহার নির্দেশিকা',
+    heading: 'স্ক্রল করে দেখুন OmniDownloader কীভাবে কাজ করে।',
+    subtitle:
+      'লিংক পেস্ট করা থেকে শুরু করে 4K বা MP3 বাছাই, বিজ্ঞাপন ছাড়া দেখা এবং অফলাইন লাইব্রেরি সাজানো — পুরো প্রক্রিয়াটি ৪টি ধাপে সাজানো।',
+    stepLabelPrefix: 'ধাপ',
+    scrollHint: 'পরের ধাপ দেখতে নিচে স্ক্রল করুন',
+    inspectLabel: 'বড় করে দেখুন',
+    steps: [
+      {
+        id: 'paste',
+        number: '০১',
+        title: 'লিংক কপি ও পেস্ট করুন',
+        description:
+          'YouTube, TikTok, Instagram, X বা ১,০০০+ সাইট থেকে লিংক কপি করুন। অ্যাপ খুললেই স্মার্ট পেস্ট বাটনে এক ট্যাপে বিশ্লেষণ শুরু হয়।',
+        statValue: '১,০০০+',
+        statLabel: 'সমর্থিত সাইট',
+        calloutTop: 'স্মার্ট ক্লিপবোর্ড শনাক্তকরণ',
+        calloutBottom: 'সিঙ্গেল ও ব্যাচ মোড',
+        imageSrc: `${BASE_URL}assets/aistudio/Screenshot_20261125-093746_81ca962f.png`,
+        imageAlt: 'OmniDownloader লিংক সেভার স্ক্রিন',
+        lightboxIndex: 0,
+      },
+      {
+        id: 'format',
+        number: '০২',
+        title: 'ভিডিও বা অডিও মান বাছাই করুন',
+        description:
+          'ডাউনলোডের আগেই ভিডিও + অডিও অথবা শুধু অডিও বেছে নিন। 4K Ultra HD, 1080p কিংবা MP3, M4A, OPUS ও FLAC ফরম্যাট নির্ধারণ করুন।',
+        statValue: '4K / 320k',
+        statLabel: 'ভিডিও ও অডিও',
+        calloutTop: 'MP3 · M4A · OPUS · FLAC',
+        calloutBottom: 'ক্যাপশন ও চ্যাপ্টার প্রিভিউ',
+        imageSrc: `${BASE_URL}assets/aistudio/Screenshot_20261125-094305_d4891960.png`,
+        imageAlt: 'OmniDownloader কোয়ালিটি ও ফরম্যাট পিকার স্ক্রিন',
+        lightboxIndex: 1,
+      },
+      {
+        id: 'watch',
+        number: '০৩',
+        title: 'বিজ্ঞাপন ছাড়া ফিড উপভোগ করুন',
+        description:
+          'প্রি-রোল বিজ্ঞাপন ও স্পন্সর বিরতি ছাড়াই আপনার জন্য, মিউজিক, গেমিং ও টেক ট্যাব ব্রাউজ করুন। চাইলে ফ্লোটিং মিনি-প্লেয়ার চালু রাখুন।',
+        statValue: '০ বিজ্ঞাপন',
+        statLabel: 'নিরবচ্ছিন্ন দেখা',
+        calloutTop: 'স্পন্সর অংশ স্বয়ংক্রিয় স্কিপ',
+        calloutBottom: 'ব্যাকগ্রাউন্ড প্লে ও মিনি-প্লেয়ার',
+        imageSrc: `${BASE_URL}assets/aistudio/Screenshot_20261125-093815_4d5f2d65.png`,
+        imageAlt: 'OmniDownloader বিজ্ঞাপন-মুক্ত ফিড স্ক্রিন',
+        lightboxIndex: 2,
+      },
+      {
+        id: 'library',
+        number: '০৪',
+        title: 'অফলাইনে এডিট ও সংরক্ষণ করুন',
+        description:
+          'সব ডাউনলোড এক জায়গায় সাজানো থাকে। স্টোরেজ মাপ দেখুন, ডুপ্লিকেট বাদ দিন, ক্লিপ ট্রিম করুন বা এক ট্যাপে অডিও আলাদা করুন।',
+        statValue: 'অল-ইন-ওয়ান',
+        statLabel: 'অফলাইন স্টুডিও',
+        calloutTop: 'ডুপ্লিকেট ফাইল শনাক্তকরণ',
+        calloutBottom: 'ট্রিম · অডিও এক্সট্র্যাক্ট · শেয়ার',
+        imageSrc: `${BASE_URL}assets/aistudio/Screenshot_20261125-093912_2a27c156.png`,
+        imageAlt: 'OmniDownloader অফলাইন লাইব্রেরি স্ক্রিন',
+        lightboxIndex: 3,
+      },
+    ],
   },
   whySwitchSection: {
     kicker: 'কেন OmniDownloader ব্যবহার করবেন?',
@@ -815,6 +903,73 @@ const EN_CONTENT: LocalizedContent = {
     zoomInLabel: 'Zoom in',
     zoomOutLabel: 'Fit screen',
     hintText: 'Use ← → keys to switch screens · Esc to close',
+  },
+  infographicGuide: {
+    kicker: '3D Interactive Guide',
+    heading: 'Scroll to see how OmniDownloader works.',
+    subtitle:
+      'From pasting a link to picking 4K or MP3 quality, watching ad-free feeds, and managing your offline library—mapped out in four smooth 3D steps.',
+    stepLabelPrefix: 'Step',
+    scrollHint: 'Scroll down to advance the guide',
+    inspectLabel: 'Inspect screen',
+    steps: [
+      {
+        id: 'paste',
+        number: '01',
+        title: 'Copy & Paste Any Link',
+        description:
+          'Copy a link from YouTube, TikTok, Instagram, X, or 1,000+ supported sites. Smart clipboard paste starts analysis in one tap.',
+        statValue: '1,000+',
+        statLabel: 'Supported Sites',
+        calloutTop: 'Smart clipboard detection',
+        calloutBottom: 'Single & Batch modes',
+        imageSrc: `${BASE_URL}assets/aistudio/Screenshot_20261125-093746_81ca962f.png`,
+        imageAlt: 'OmniDownloader Link Saver screen',
+        lightboxIndex: 0,
+      },
+      {
+        id: 'format',
+        number: '02',
+        title: 'Pick Video or Audio Format',
+        description:
+          'Switch between Video + Audio or Audio Only before saving. Choose 4K Ultra HD, 1080p, or export MP3, M4A, OPUS, and FLAC.',
+        statValue: '4K / 320k',
+        statLabel: 'Video & Audio',
+        calloutTop: 'MP3 · M4A · OPUS · FLAC',
+        calloutBottom: 'Chapters & captions preview',
+        imageSrc: `${BASE_URL}assets/aistudio/Screenshot_20261125-094305_d4891960.png`,
+        imageAlt: 'OmniDownloader Quality Picker screen',
+        lightboxIndex: 1,
+      },
+      {
+        id: 'watch',
+        number: '03',
+        title: 'Watch Feeds Ad-Free',
+        description:
+          'Browse For You, Music, Gaming, and Tech tabs with zero pre-roll ads or sponsor breaks, plus floating Picture-in-Picture playback.',
+        statValue: '0 Ads',
+        statLabel: 'Clean Watching',
+        calloutTop: 'Auto sponsor-segment skip',
+        calloutBottom: 'Background & mini-player',
+        imageSrc: `${BASE_URL}assets/aistudio/Screenshot_20261125-093815_4d5f2d65.png`,
+        imageAlt: 'OmniDownloader Ad-Free Feeds screen',
+        lightboxIndex: 2,
+      },
+      {
+        id: 'library',
+        number: '04',
+        title: 'Edit & Organize Offline',
+        description:
+          'Keep every saved video and song neat in one place. Track storage, catch duplicates, trim clips, or extract MP3 audio offline.',
+        statValue: 'All-in-One',
+        statLabel: 'Offline Studio',
+        calloutTop: 'Duplicate file detection',
+        calloutBottom: 'Trim · Extract · Share',
+        imageSrc: `${BASE_URL}assets/aistudio/Screenshot_20261125-093912_2a27c156.png`,
+        imageAlt: 'OmniDownloader Offline Library screen',
+        lightboxIndex: 3,
+      },
+    ],
   },
   whySwitchSection: {
     kicker: 'Why Switch to OmniDownloader?',

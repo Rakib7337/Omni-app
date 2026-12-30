@@ -163,3 +163,24 @@ export function resolveActiveSection(
 export function shouldShowScrollTop(scrollY: number, threshold = 320): boolean {
   return scrollY > threshold;
 }
+
+export interface ScrollGuideState {
+  progress: number;
+  activeStep: number;
+}
+
+export function resolveScrollGuideState(
+  containerTop: number,
+  containerHeight: number,
+  viewportHeight: number,
+  totalSteps: number
+): ScrollGuideState {
+  if (totalSteps <= 0) {
+    return { progress: 0, activeStep: 0 };
+  }
+  const scrollable = Math.max(containerHeight - viewportHeight, 1);
+  const rawProgress = -containerTop / scrollable;
+  const progress = Math.min(Math.max(rawProgress, 0), 1);
+  const activeStep = Math.min(totalSteps - 1, Math.floor(progress * totalSteps));
+  return { progress, activeStep };
+}

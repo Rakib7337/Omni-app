@@ -12,6 +12,7 @@ import { Navbar } from './components/Navbar';
 import { ProblemSolutionSection } from './components/ProblemSolutionSection';
 import { ReleaseNotesDrawer } from './components/ReleaseNotesDrawer';
 import { ScreenshotLightbox } from './components/ScreenshotLightbox';
+import { ScrollGuideInfographic } from './components/ScrollGuideInfographic';
 import { ScrollToTopFab } from './components/ScrollToTopFab';
 import { SecurityVerificationSection } from './components/SecurityVerificationSection';
 import { getLocalizedContent } from './data/omniData';
@@ -144,6 +145,10 @@ export default function App() {
           />
           <FrontendFeaturesSection
             copy={content.featuresSection}
+            onOpenLightbox={setLightboxIndex}
+          />
+          <ScrollGuideInfographic
+            copy={content.infographicGuide}
             onOpenLightbox={setLightboxIndex}
           />
           <ProblemSolutionSection copy={content.whySwitchSection} />

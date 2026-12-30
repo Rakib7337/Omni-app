@@ -5,6 +5,7 @@ import {
   resolveActiveSection,
   resolveInitialLanguage,
   resolveInitialTheme,
+  resolveScrollGuideState,
   shouldShowScrollTop,
   stepLightboxIndex,
   validateContactForm,
@@ -130,4 +131,12 @@ test('shouldShowScrollTop returns true only past threshold', () => {
   assert.equal(shouldShowScrollTop(0), false);
   assert.equal(shouldShowScrollTop(320), false);
   assert.equal(shouldShowScrollTop(321), true);
+});
+
+test('resolveScrollGuideState clamps progress and maps active step across scroll track', () => {
+  assert.deepEqual(resolveScrollGuideState(200, 2400, 800, 4), { progress: 0, activeStep: 0 });
+  assert.deepEqual(resolveScrollGuideState(-400, 2400, 800, 4), { progress: 0.25, activeStep: 1 });
+  assert.deepEqual(resolveScrollGuideState(-1200, 2400, 800, 4), { progress: 0.75, activeStep: 3 });
+  assert.deepEqual(resolveScrollGuideState(-2000, 2400, 800, 4), { progress: 1, activeStep: 3 });
+  assert.deepEqual(resolveScrollGuideState(0, 1000, 800, 0), { progress: 0, activeStep: 0 });
 });

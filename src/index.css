@@ -70,6 +70,29 @@
     background-position: 80% 50%;
     filter: brightness(1.07);
   }
+
+  .perspective-stage {
+    perspective: 1400px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .iso-grid-floor {
+    background-image:
+      linear-gradient(to right, rgba(109, 40, 217, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(162, 28, 175, 0.14) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, #000 35%, transparent 100%);
+  }
+
+  .dark .iso-grid-floor {
+    background-image:
+      linear-gradient(to right, rgba(192, 132, 252, 0.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 114, 182, 0.14) 1px, transparent 1px);
+  }
 }
 
 @keyframes squiggle-flow {
