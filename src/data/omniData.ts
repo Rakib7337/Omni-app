@@ -252,10 +252,10 @@ export interface LocalizedContent {
 const BASE_URL = import.meta.env.BASE_URL;
 
 export const APK_RELEASE_BASE = {
-  version: 'v1.0.11',
+  version: 'v1.0.12',
   filename: 'app-arm64-v8a-release.apk',
   downloadUrl:
-    'https://github.com/Rakib7337/Omni-app/releases/download/v1.0.11/app-arm64-v8a-release.apk',
+    'https://github.com/Rakib7337/Omni-app/releases/download/v1.0.12/app-arm64-v8a-release.apk',
 };
 
 const VIRUSTOTAL_SHA256 =
@@ -616,10 +616,10 @@ const BN_CONTENT: LocalizedContent = {
       },
     ],
     releaseNotes: {
-      dialogAria: 'v1.0.11 রিলিজ নোট',
+      dialogAria: 'v1.0.12 রিলিজ নোট',
       closeAria: 'রিলিজ নোট বন্ধ করুন',
-      kicker: 'রিলিজ নোট · v1.0.11',
-      title: 'OmniDownloader v1.0.11-এ যা নতুন ও মূল সুবিধা',
+      kicker: 'রিলিজ নোট · v1.0.12',
+      title: 'OmniDownloader v1.0.12-এ যা নতুন ও মূল সুবিধা',
       dateLabel: 'প্রকাশের তারিখ',
       dateValue: '২৯ ডিসেম্বর, ২০২৬',
       summary:
@@ -764,7 +764,7 @@ const BN_CONTENT: LocalizedContent = {
     ctaSubtitle:
       '4K ডাউনলোড, বিজ্ঞাপন-মুক্ত ভিডিও ফিড, পরিচ্ছন্ন ব্রাউজিং ও দ্রুত ক্লিপ এডিটিংয়ের জন্য একটিই সহজ অ্যাপ।',
     ctaButton: 'OmniDownloader ডাউনলোড করুন',
-    releaseNotesLinkLabel: 'v1.0.11 রিলিজ নোট',
+    releaseNotesLinkLabel: 'v1.0.12 রিলিজ নোট',
     builtByPrefix: 'অ্যান্ড্রয়েডের জন্য নির্মিত · রাকিব হাসান —',
     footerNavAria: 'ফুটার নেভিগেশন',
     copyrightSuffix: 'OmniDownloader · রাকিব হাসান। সর্বস্বত্ব সংরক্ষিত।',
@@ -1098,10 +1098,10 @@ const EN_CONTENT: LocalizedContent = {
       },
     ],
     releaseNotes: {
-      dialogAria: 'v1.0.11 release notes',
+      dialogAria: 'v1.0.12 release notes',
       closeAria: 'Close release notes',
-      kicker: 'Release Notes · v1.0.11',
-      title: 'What’s New & Core Highlights in v1.0.11',
+      kicker: 'Release Notes · v1.0.12',
+      title: 'What’s New & Core Highlights in v1.0.12',
       dateLabel: 'Release Date',
       dateValue: 'December 29, 2026',
       summary:
@@ -1246,7 +1246,7 @@ const EN_CONTENT: LocalizedContent = {
     ctaSubtitle:
       'One simple app for 4K downloads, ad-free video feeds, clean browsing, and quick clip editing.',
     ctaButton: 'Download OmniDownloader',
-    releaseNotesLinkLabel: 'v1.0.11 Release Notes',
+    releaseNotesLinkLabel: 'v1.0.12 Release Notes',
     builtByPrefix: 'Built for Android by Rakib Hasan —',
     footerNavAria: 'Footer navigation',
     copyrightSuffix: 'OmniDownloader · Rakib Hasan. All rights reserved.',
