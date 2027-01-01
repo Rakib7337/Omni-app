@@ -255,7 +255,7 @@ export const APK_RELEASE_BASE = {
   version: 'v1.0.12',
   filename: 'app-arm64-v8a-release.apk',
   downloadUrl:
-    'https://github.com/Rakib7337/Omni-app/releases/download/v1.0.12/app-arm64-v8a-release.apk',
+    'https://github.com/Rakib7337/Omni-app/releases/download/v1.0.16/app-arm64-v8a-release.apk',
 };
 
 const VIRUSTOTAL_SHA256 =
